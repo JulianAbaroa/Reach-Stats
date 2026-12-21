@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reach Stats</title>
+<meta name="claude:search" content="A one-page explainer for a Halo: Reach community about a Discord bot that posts a summary of every custom game played on its servers. It shows an example match post, how films travel from a player's PC to the channel, what is collected, what the bot never touches, and how to stay out of the posts. Dark HUD-style page with cut-corner panels, a drifting dot grid and an ice-cyan accent, like a game menu or match recap announcement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--slate:#12181e;--slate2:#1c252d;--line:rgba(214,222,228,.22);--bone:#eef1f3;--muted:#8f9ba3;--ai:#9be7ff;--red:#e0584a;--blue:#4a86d6;--panel:rgba(10,15,20,.78)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;background:var(--slate)}
+body{margin:0;color:var(--bone);font:500 16px/1.6 "Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;position:relative;
+  background:radial-gradient(1400px 900px at 30% 10%,var(--slate2),var(--slate))}
+body::before{content:"";position:fixed;inset:-48px;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(214,222,228,.13) 1.2px,transparent 1.6px);background-size:48px 48px;animation:drift 9s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 42%,rgba(155,231,255,.035) 50%,transparent 58%);background-size:100% 260%;animation:scan 14s linear infinite}
+@keyframes drift{to{transform:translate(48px,48px)}}
+@keyframes scan{from{background-position:0 100%}to{background-position:0 -100%}}
+@keyframes breathe{0%,100%{opacity:.35;box-shadow:0 0 2px var(--ai)}50%{opacity:1;box-shadow:0 0 8px var(--ai)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.dot{animation:none}}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;color:var(--bone)}
+h1{font-size:clamp(38px,6vw,56px);letter-spacing:-1px}
+h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.5px;margin-bottom:16px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.label{display:flex;align-items:center;gap:10px;color:var(--ai);font-size:14px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:14px}
+.label.muted{color:var(--muted)}
+.dot{width:9px;height:9px;background:var(--ai);flex:none;animation:breathe 1s ease-in-out infinite}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:clamp(17px,2vw,19px);font-weight:400;color:var(--bone);margin-top:18px}
+.muted{color:var(--muted)}
+.panel{--cut:18px;position:relative;padding:1px;background:var(--line);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.panel>.in{background:#0d1318;clip-path:inherit;padding:20px}
+.status{margin-top:22px;max-width:440px}
+.status .in{display:flex;gap:14px;align-items:center;padding:14px 18px}
+.status b{display:block;font-size:17px}.status span{color:var(--muted);font-size:14px}
+.post{background:#313338;border-radius:10px;padding:16px;box-shadow:0 30px 60px -20px #000c;font-family:"gg sans","Noto Sans",system-ui,sans-serif;font-weight:400}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.who svg{flex:none}.who b{color:#fff}.who small{color:#949ba4;font-size:13px}
+.tag{background:#5865f2;color:#fff;font-size:11px;font-weight:600;padding:1px 5px;border-radius:3px}
+.embed{background:#2b2d31;border-left:4px solid var(--red);border-radius:4px;padding:12px 14px}
+.embed h4{font-size:16px;color:#fff;margin:0 0 6px}
+.embed p{font-size:14px;color:#dbdee1;margin:0 0 4px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;font-size:13.5px;color:#dbdee1}
+.cols b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.cols span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map{margin-top:12px;border-radius:6px;overflow:hidden;background:#0f1418}
+.map svg{display:block;width:100%;height:auto}
+.foot{font-size:12px;color:#949ba4;margin-top:8px}
+.sample{font-size:13px;color:var(--muted);margin-top:10px;text-align:right}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps .in{height:100%}.steps .panel{height:100%}
+.steps p{font-weight:400;color:var(--muted);font-size:15px;margin:0}
+.arrow{color:var(--ai);font-size:14px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.facts .in{padding:14px 12px;height:100%}.facts .panel{height:100%}
+.big{font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1;display:block;overflow-wrap:normal}
+.facts small{display:block;color:var(--muted);font-size:13px;margin-top:6px;text-transform:uppercase;letter-spacing:.16em}
+ul{margin:0;padding-left:0;list-style:none}
+li{margin-bottom:12px;color:var(--muted);font-weight:400;padding-left:20px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--ai)}
+.never li::before{background:none;border:2px solid var(--red);width:9px;height:9px;top:.55em}
+li b{color:var(--bone);font-weight:500}
+.out .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 28px}
+.legal{font-size:13px;color:var(--muted);font-weight:400;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.steps,.cols,.out .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="label"><span class="dot"></span>Reach Stats</div>
+      <h1>Every match on our servers, posted by itself</h1>
+      <p class="lede">A Discord bot for our Halo: Reach customs. When a match ends, a summary shows up in the matches channel: the score, the MVP, everyone's stats and, later on, images and video of how it went. No commands to learn: open the channel and the matches are there.</p>
+      <div class="panel status"><div class="in"><span class="dot"></span><div><b>Collecting films now</b><span>Posts start around January to February 2027</span></div></div></div>
+    </div>
+    <div>
+      <div class="post" aria-label="Example of a match post in Discord">
+        <div class="who">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1c2025"/><path d="M20 7 33 20 29.5 23.5 22.5 16.5V31h-5V16.5L10.5 23.5 7 20z" fill="#60baf0"/><ellipse cx="20" cy="34" rx="10" ry="2.2" fill="#96d2fa"/></svg>
+          <div><b>Reach Stats</b> <span class="tag">APP</span><br><small>Today at 9:41 PM</small></div>
+        </div>
+        <div class="embed">
+          <h4>Reach Bus: CTF on Desert Bus</h4>
+          <p>Dec 21, 2026 9:12 PM · 27 min</p>
+          <p><b>Red 3</b> - Blue 1</p>
+          <p>MVP: <b>PlaceHolder01</b></p>
+          <div class="cols">
+            <div><b>Red · 3</b><span><b style="display:inline">PlaceHolder01</b> 21/9/6 · 2 flag captures</span><span>PlaceHolder02 15/11/4</span><span>PlaceHolder03 12/10/8</span></div>
+            <div><b>Blue · 1</b><span>PlaceHolder04 14/17/3</span><span>PlaceHolder05 11/15/5 · 1 flag capture</span><span>PlaceHolder06 9/14/6</span></div>
+          </div>
+          <div class="map" aria-label="Top-down view of the map with each team's flag runs">
+            <svg viewBox="0 0 400 150" role="img"><title>Top-down view: routes of the flag runs</title>
+              <rect width="400" height="150" fill="#0f1418"/>
+              <path d="M30 30 h40 v20 h-40z M330 95 h40 v20 h-40z" fill="#26323c"/>
+              <path d="M50 50 C110 60 150 40 200 60 S300 90 350 95" fill="none" stroke="#e0584a" stroke-width="3" stroke-dasharray="7 5"/>
+              <path d="M350 95 C290 70 240 100 190 80 S100 40 60 45" fill="none" stroke="#4a86d6" stroke-width="3" stroke-dasharray="7 5"/>
+              <g fill="#e0584a"><circle cx="140" cy="52" r="3.5"/><circle cx="250" cy="78" r="3.5"/></g>
+              <g fill="#4a86d6"><circle cx="210" cy="90" r="3.5"/></g>
+              <text x="30" y="22" fill="#e0584a" font-size="11" font-family="Space Grotesk,sans-serif">Red base</text>
+              <text x="330" y="132" fill="#7fb0ea" font-size="11" font-family="Space Grotesk,sans-serif">Blue base</text>
+            </svg>
+          </div>
+          <div class="foot">Reach Stats · plus the match video, attached</div>
+        </div>
+      </div>
+      <p class="sample">Example post: names, stats and the map drawing are made up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="label muted">How it works</div>
+    <h2>From the match to the channel</h2>
+    <div class="steps">
+      <div class="panel"><div class="in"><div class="arrow">Step 1</div><h3>Someone plays with the app</h3><p>Anyone who has the Reach Stats app running on their PC sends the film of each match they play, once it ends. It's made with hosts in mind, since AFK hosts spend the most time on the server, but it works for any player in the match.</p></div></div>
+      <div class="panel"><div class="in"><div class="arrow">Step 2</div><h3>The film waits</h3><p>My server receives the film and wakes up a separate PC to work on it.</p></div></div>
+      <div class="panel"><div class="in"><div class="arrow">Step 3</div><h3>The game replays it</h3><p>That PC opens the film in Theater and reads everything from the game itself: kills, medals, score, who went where.</p></div></div>
+      <div class="panel"><div class="in"><div class="arrow">Step 4</div><h3>The bot posts it</h3><p>The summary, images and video land in the matches channel once the film is processed.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div>
+      <div class="label muted">What it collects</div>
+      <h2>Films, and only from these matches</h2>
+      <div class="facts">
+        <div class="panel"><div class="in"><span class="big">10 min</span><small>Shortest match kept</small></div></div>
+        <div class="panel"><div class="in"><span class="big">Windows</span><small>Only OS for the app</small></div></div>
+        <div class="panel"><div class="in"><span class="big">0</span><small>Past matches</small></div></div>
+      </div>
+      <ul>
+        <li><b>Only matches where at least one player had the app running.</b> Nothing from other matches, and no past data: the films only exist on the PCs that played them.</li>
+        <li><b>Everyone in those matches shows up</b> in the post: gamertag, team, score and stats. Later also where each player moved, for heat maps and replays.</li>
+        <li><b>Only the film is sent,</b> not your files or your account. Short or abandoned matches stay on your PC.</li>
+      </ul>
+    </div>
+    <div class="never">
+      <div class="label muted">What it never does</div>
+      <h2>No game, no anti-cheat, no extras</h2>
+      <ul>
+        <li><b>It never touches the game.</b> The app only reads the film MCC already saved and closed. It doesn't open MCC, inject anything or read its memory, so Easy Anti-Cheat has nothing to see.</li>
+        <li><b>Nothing runs on PCs that didn't install the app.</b> Playing in a match with someone who has it is all it takes for that match to be recorded.</li>
+        <li><b>Films are replayed on a separate PC</b> that never plays online.</li>
+        <li><b>It doesn't do what HaloCache already does.</b> Server status, flagged players and player profiles stay with the HaloCache bot and website. Reach Stats only does the matches.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="panel out"><div class="in">
+      <div>
+        <div class="label"><span class="dot"></span>Opt out</div>
+        <h2 style="margin-bottom:10px">Don't want to be in the posts?</h2>
+        <p class="muted" style="margin:0">DM me with your gamertag and I'll leave you out. Questions or ideas for what the posts should show are welcome too.</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="band legal">
+  <div class="wrap">
+    <p>Reach Stats is an independent community project, the successor of DBStats. It is not affiliated with, endorsed by or sponsored by Microsoft, Halo Studios, 343 Industries or HaloCache. Halo, Halo: Reach and Halo: The Master Chief Collection are trademarks of Microsoft Corporation.</p>
+  </div>
+</section>
+
+</body>
+</html>
